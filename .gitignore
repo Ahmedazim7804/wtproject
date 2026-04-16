@@ -1,0 +1,17 @@
+/nagarseva-backend/node_modules/
+/nagarseva-backend/.pnpm-store/
+/nagarseva-backend/.env
+/nagarseva-backend/uploads/
+
+/nagarseva-frontend/node_modules/
+/nagarseva-frontend/.pnpm-store/
+/nagarseva-frontend/dist/
+/nagarseva-frontend/dist-ssr/
+/nagarseva-frontend/*.local
+/nagarseva-frontend/.env
+/nagarseva-frontend/.env.*
+/nagarseva-frontend/.DS_Store
+/nagarseva-frontend/.idea/
+/nagarseva-frontend/.vscode/*
+!/nagarseva-frontend/.vscode/extensions.json
+/.pnpm-store/

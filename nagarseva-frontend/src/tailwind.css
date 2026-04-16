@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .bg-radial-soft {
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgba(254, 215, 170, 0.6),
+      rgba(255, 247, 237, 0) 55%
+    );
+  }
+}

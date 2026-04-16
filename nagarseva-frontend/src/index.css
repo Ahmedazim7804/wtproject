@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --orange: #ea580c;
+    --orange-dark: #c2410c;
+    --orange-light: #fff7ed;
+    --orange-mid: #fed7aa;
+    --text: #1c1917;
+    --text-muted: #78716c;
+    --text-subtle: #a8a29e;
+    --bg: #ffffff;
+    --bg-alt: #fafaf9;
+    --border: #e7e5e4;
+    --green: #16a34a;
+    --red: #dc2626;
+    --yellow: #ca8a04;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 bg-white font-body text-ns-text antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
+
+@layer components {
+  .ns-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 font-display text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .ns-btn-primary {
+    @apply ns-btn bg-ns-orange text-white hover:-translate-y-0.5 hover:bg-ns-orangeDark hover:shadow-glow;
+  }
+
+  .ns-btn-outline {
+    @apply ns-btn border-ns-border bg-white text-ns-text hover:border-ns-orange hover:text-ns-orange;
+  }
+
+  .ns-btn-ghost {
+    @apply ns-btn bg-ns-orangeLight text-ns-orange hover:bg-ns-orangeMid;
+  }
+
+  .ns-input {
+    @apply w-full rounded-lg border border-ns-border bg-white px-3 py-2 text-sm text-ns-text outline-none ring-0 transition focus:border-ns-orange focus:ring-2 focus:ring-ns-orange/20;
+  }
+
+  .ns-card {
+    @apply rounded-2xl border border-ns-border/70 bg-white/95 p-5 shadow-soft backdrop-blur-sm;
+  }
+
+  .ns-page-title {
+    @apply font-display text-2xl font-bold text-ns-text;
+  }
+
+  .ns-page-sub {
+    @apply text-sm text-ns-textMuted;
+  }
+
+  .ns-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
+
+/* Leaflet image rendering guard */
+.leaflet-container img,
+.leaflet-pane img,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile {
+  max-width: none !important;
+}
+
+.ns-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.ns-marker {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.ns-marker.selected {
+  width: 18px;
+  height: 18px;
+  transform: translate(-2px, -2px);
+}
+
+.ns-marker-reported {
+  background: #dc2626;
+}
+
+.ns-marker-inprogress {
+  background: #ca8a04;
+}
+
+.ns-marker-fixed {
+  background: #16a34a;
+}
+
+.ns-marker-rejected {
+  background: #57534e;
+}
+
+.map-placeholder {
+  @apply flex h-full flex-col items-center justify-center gap-2 bg-emerald-50 text-sm text-ns-textMuted;
+}
+
+.ns-typewriter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ns-caret {
+  margin-left: 2px;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  animation: nsBlink 0.9s step-end infinite;
+}
+
+.ns-glitch::before,
+.ns-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ns-glitch::before {
+  transform: translate(1px, -1px);
+  color: rgba(234, 88, 12, 0.45);
+}
+
+.ns-glitch::after {
+  transform: translate(-1px, 1px);
+  color: rgba(194, 65, 12, 0.35);
+}
+
+@keyframes nsBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-caret {
+    animation: none;
+  }
+  .ns-glitch::before,
+  .ns-glitch::after {
+    display: none;
+  }
+}
